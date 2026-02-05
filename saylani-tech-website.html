@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saylani Tech - Power Your Vision with Bold Digital Smart Moves</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-purple: #5D3A6E;
+            --deep-purple: #2D1B3D;
+            --accent-purple: #8B5FA8;
+            --light-purple: #B89FCC;
+            --bright-green: #8BC34A;
+            --lime-green: #B8D94A;
+            --bg-light: #F8F7FA;
+            --bg-white: #FFFFFF;
+            --text-dark: #1A1A1A;
+            --text-gray: #6B6B6B;
+            --gradient-purple: linear-gradient(135deg, #5D3A6E 0%, #8B5FA8 100%);
+            --gradient-dark: linear-gradient(135deg, #2D1B3D 0%, #5D3A6E 100%);
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: var(--bg-white);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header & Navigation */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--deep-purple);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 48px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-purple);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-purple);
+        }
+
+        .contact-btn {
+            background: var(--gradient-purple);
+            color: white;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(93, 58, 110, 0.2);
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(93, 58, 110, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--gradient-dark);
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            margin-top: 80px;
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+            padding: 80px 0;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 80% 20%, rgba(139, 95, 168, 0.3) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            animation: fadeInUp 0.8s ease-out 0.3s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 72px;
+            font-weight: 900;
+            color: white;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -1.5px;
+        }
+
+        .hero-description {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 18px;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .hero-btn {
+            background: white;
+            color: var(--deep-purple);
+            padding: 16px 40px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 48px;
+            margin-top: 80px;
+            animation: fadeInUp 0.8s ease-out 0.6s backwards;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Outfit', sans-serif;
+            font-size: 48px;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        /* Excellence Section */
+        .excellence {
+            padding: 120px 0;
+            background: var(--bg-light);
+        }
+
+        .section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--deep-purple);
+            text-align: center;
+            margin-bottom: 80px;
+            letter-spacing: -1px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .excellence-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 48px;
+            margin-bottom: 80px;
+        }
+
+        .excellence-card {
+            background: white;
+            padding: 48px 36px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .excellence-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-purple);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .excellence-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .excellence-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(93, 58, 110, 0.15);
+        }
+
+        .excellence-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            background: linear-gradient(135deg, rgba(93, 58, 110, 0.1), rgba(139, 95, 168, 0.1));
+            border-radius: 20px;
+        }
+
+        .excellence-card h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--deep-purple);
+            margin-bottom: 16px;
+        }
+
+        .excellence-card p {
+            color: var(--text-gray);
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        /* Chart Section */
+        .chart-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .chart-content h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--deep-purple);
+            margin-bottom: 16px;
+        }
+
+        .chart-content p {
+            color: var(--text-gray);
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .chart-bars {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            height: 300px;
+            gap: 24px;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .bar {
+            flex: 1;
+            background: var(--gradient-purple);
+            border-radius: 12px 12px 0 0;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: growUp 1s ease-out backwards;
+        }
+
+        @keyframes growUp {
+            from {
+                transform: scaleY(0);
+                transform-origin: bottom;
+            }
+            to {
+                transform: scaleY(1);
+                transform-origin: bottom;
+            }
+        }
+
+        .bar:nth-child(1) { height: 40%; animation-delay: 0.1s; }
+        .bar:nth-child(2) { height: 55%; animation-delay: 0.2s; }
+        .bar:nth-child(3) { height: 70%; animation-delay: 0.3s; }
+        .bar:nth-child(4) { height: 85%; animation-delay: 0.4s; }
+        .bar:nth-child(5) { height: 100%; animation-delay: 0.5s; }
+
+        .bar:hover {
+            transform: scaleY(1.05);
+            box-shadow: 0 -10px 30px rgba(93, 58, 110, 0.3);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 120px 0;
+            background: white;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 48px;
+        }
+
+        .service-card {
+            background: var(--bg-light);
+            padding: 48px 36px;
+            border-radius: 20px;
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+        }
+
+        .service-card:hover {
+            border-color: var(--accent-purple);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(93, 58, 110, 0.12);
+        }
+
+        .service-card h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--deep-purple);
+            margin-bottom: 20px;
+        }
+
+        .service-card p {
+            color: var(--text-gray);
+            line-height: 1.8;
+            margin-bottom: 32px;
+            font-size: 15px;
+        }
+
+        .service-btn {
+            background: var(--deep-purple);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .service-btn:hover {
+            background: var(--accent-purple);
+            transform: translateX(4px);
+        }
+
+        .service-number {
+            font-family: 'Outfit', sans-serif;
+            font-size: 80px;
+            font-weight: 900;
+            color: rgba(93, 58, 110, 0.08);
+            margin-bottom: 24px;
+            line-height: 1;
+        }
+
+        /* Portfolio Section */
+        .portfolio {
+            padding: 120px 0;
+            background: var(--bg-light);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+
+        .portfolio-item {
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+            aspect-ratio: 16/10;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .portfolio-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.15);
+        }
+
+        .portfolio-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 24px;
+            color: white;
+            transition: transform 0.5s ease;
+        }
+
+        .portfolio-item:hover .portfolio-image {
+            transform: scale(1.1);
+        }
+
+        .portfolio-item:nth-child(1) .portfolio-image { background: linear-gradient(135deg, #8BC34A 0%, #B8D94A 100%); }
+        .portfolio-item:nth-child(2) .portfolio-image { background: linear-gradient(135deg, #5D3A6E 0%, #8B5FA8 100%); }
+        .portfolio-item:nth-child(3) .portfolio-image { background: linear-gradient(135deg, #8B5FA8 0%, #B89FCC 100%); }
+        .portfolio-item:nth-child(4) .portfolio-image { background: linear-gradient(135deg, #B8D94A 0%, #8BC34A 100%); }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 120px 0;
+            background: white;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 48px;
+        }
+
+        .testimonial-card {
+            background: var(--bg-light);
+            padding: 40px 36px;
+            border-radius: 20px;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 36px;
+            font-size: 120px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 900;
+            color: rgba(93, 58, 110, 0.08);
+            line-height: 1;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(93, 58, 110, 0.1);
+        }
+
+        .testimonial-text {
+            color: var(--text-gray);
+            line-height: 1.8;
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 2;
+            font-size: 15px;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--deep-purple);
+            font-size: 16px;
+        }
+
+        /* FAQ Section */
+        .faq {
+            padding: 120px 0;
+            background: var(--bg-light);
+        }
+
+        .faq-list {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            margin-bottom: 20px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            border-color: var(--accent-purple);
+        }
+
+        .faq-question {
+            padding: 32px 36px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--deep-purple);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-plus {
+            font-size: 28px;
+            font-weight: 300;
+            color: var(--accent-purple);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item:hover .faq-plus {
+            transform: rotate(90deg);
+        }
+
+        /* Contact Form Section */
+        .contact-form-section {
+            padding: 120px 0;
+            background: white;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .contact-left {
+            background: var(--gradient-dark);
+            padding: 80px 60px;
+            border-radius: 24px;
+            color: white;
+        }
+
+        .contact-left h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            line-height: 1.2;
+        }
+
+        .contact-form {
+            background: var(--bg-light);
+            padding: 60px;
+            border-radius: 24px;
+        }
+
+        .form-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--deep-purple);
+            margin-bottom: 32px;
+        }
+
+        .interest-tags {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .interest-tag {
+            padding: 10px 24px;
+            border-radius: 50px;
+            border: 2px solid var(--deep-purple);
+            background: transparent;
+            color: var(--deep-purple);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .interest-tag:hover,
+        .interest-tag.active {
+            background: var(--deep-purple);
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 20px;
+            border: 2px solid rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: 'Manrope', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-purple);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background: var(--deep-purple);
+            color: white;
+            padding: 16px 48px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background: var(--accent-purple);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(93, 58, 110, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--deep-purple);
+            color: white;
+            padding: 80px 0 40px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 32px;
+            font-weight: 900;
+            margin-bottom: 24px;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.75);
+            line-height: 1.8;
+            margin-bottom: 32px;
+        }
+
+        .footer-btn {
+            background: white;
+            color: var(--deep-purple);
+            padding: 14px 36px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .footer-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
+        }
+
+        .footer-section h4 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.75);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 15px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero h1 { font-size: 56px; }
+            .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+            .excellence-grid { grid-template-columns: 1fr; }
+            .chart-section { grid-template-columns: 1fr; }
+            .services-grid { grid-template-columns: 1fr; }
+            .portfolio-grid { grid-template-columns: 1fr; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .contact-content { grid-template-columns: 1fr; }
+            .footer-content { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 42px; }
+            .section-title { font-size: 36px; }
+            .hero-stats { grid-template-columns: 1fr; }
+            .footer-content { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        function App() {
+            const [activeInterest, setActiveInterest] = useState('Web Design');
+
+            return (
+                <div className="app">
+                    {/* Header */}
+                    <header className="header">
+                        <div className="container">
+                            <nav className="nav">
+                                <div className="logo">SAYLANI</div>
+                                <ul className="nav-links">
+                                    <li><a href="#home">Home</a></li>
+                                    <li><a href="#about">About us</a></li>
+                                    <li><a href="#services">Services</a></li>
+                                    <li><a href="#contact">Contact us</a></li>
+                                </ul>
+                                <button className="contact-btn">Get Started</button>
+                            </nav>
+                        </div>
+                    </header>
+
+                    {/* Hero Section */}
+                    <section className="hero" id="home">
+                        <div className="container">
+                            <div className="hero-content">
+                                <h1>Power Your Vision with Bold Digital Smart Moves</h1>
+                                <p className="hero-description">
+                                    Where cold tech meets vibrant digital solutions designed to 
+                                    power and lift brand, leaving an unforgettable mark that drives success.
+                                </p>
+                                <button className="hero-btn">Get Started</button>
+                            </div>
+                            <div className="hero-stats">
+                                <div className="stat-item">
+                                    <div className="stat-number">50+</div>
+                                    <div className="stat-label">Happy Clients</div>
+                                </div>
+                                <div className="stat-item">
+                                    <div className="stat-number">100+</div>
+                                    <div className="stat-label">Projects Done</div>
+                                </div>
+                                <div className="stat-item">
+                                    <div className="stat-number">20+</div>
+                                    <div className="stat-label">Awards Win</div>
+                                </div>
+                                <div className="stat-item">
+                                    <div className="stat-number">5+</div>
+                                    <div className="stat-label">Years Experience</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Excellence Section */}
+                    <section className="excellence" id="about">
+                        <div className="container">
+                            <h2 className="section-title">
+                                Defining Excellence Through Experience,<br />Precision, and Innovation
+                            </h2>
+                            <div className="excellence-grid">
+                                <div className="excellence-card">
+                                    <div className="excellence-icon">💡</div>
+                                    <h3>Experience & Expertise</h3>
+                                    <p>
+                                        Our skilled team merges creativity to bring value-fueled 
+                                        solutions that truly transform.
+                                    </p>
+                                </div>
+                                <div className="excellence-card">
+                                    <div className="excellence-icon">💻</div>
+                                    <h3>Personalized Approach</h3>
+                                    <p>
+                                        We understand your goals and craft technology that aligns 
+                                        perfectly with your vision.
+                                    </p>
+                                </div>
+                                <div className="excellence-card">
+                                    <div className="excellence-icon">⚡</div>
+                                    <h3>Speed & Efficiency</h3>
+                                    <p>
+                                        Swift processes and smart execution that delivers faster 
+                                        without compromising quality.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div className="chart-section">
+                                <div className="chart-content">
+                                    <h3>7.24<br />Availability</h3>
+                                    <p>
+                                        Agile processes and smart execution help us deliver faster 
+                                        without compromising quality.
+                                    </p>
+                                </div>
+                                <div className="chart-bars">
+                                    <div className="bar"></div>
+                                    <div className="bar"></div>
+                                    <div className="bar"></div>
+                                    <div className="bar"></div>
+                                    <div className="bar"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Services Section */}
+                    <section className="services" id="services">
+                        <div className="container">
+                            <h2 className="section-title">
+                                End-to-End Digital Services That Turn Ideas<br />Into Impact
+                            </h2>
+                            <div className="services-grid">
+                                <div className="service-card">
+                                    <div className="service-number">01</div>
+                                    <h3>Design & UX</h3>
+                                    <p>
+                                        Engaging visuals and seamless experiences designed to 
+                                        captivate your audience and keep them coming back.
+                                    </p>
+                                    <button className="service-btn">Get Started</button>
+                                </div>
+                                <div className="service-card">
+                                    <div className="service-number">02</div>
+                                    <h3>Web & App Development</h3>
+                                    <p>
+                                        Custom solutions built using the latest technologies to 
+                                        power your business in the digital world.
+                                    </p>
+                                    <button className="service-btn">Get Started</button>
+                                </div>
+                                <div className="service-card">
+                                    <div className="service-number">03</div>
+                                    <h3>AI Solutions</h3>
+                                    <p>
+                                        Smart automation and intelligent systems that optimize 
+                                        operations and drive efficiency.
+                                    </p>
+                                    <button className="service-btn">Get Started</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Portfolio Section */}
+                    <section className="portfolio">
+                        <div className="container">
+                            <h2 className="section-title">
+                                Showcasing Innovation, Strategy, and Design<br />
+                                Through Impactful Digital Creations
+                            </h2>
+                            <div className="portfolio-grid">
+                                <div className="portfolio-item">
+                                    <div className="portfolio-image">
+                                        Portfolio Project 01
+                                    </div>
+                                </div>
+                                <div className="portfolio-item">
+                                    <div className="portfolio-image">
+                                        Portfolio Project 02
+                                    </div>
+                                </div>
+                                <div className="portfolio-item">
+                                    <div className="portfolio-image">
+                                        Portfolio Project 03
+                                    </div>
+                                </div>
+                                <div className="portfolio-item">
+                                    <div className="portfolio-image">
+                                        Portfolio Project 04
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Testimonials Section */}
+                    <section className="testimonials">
+                        <div className="container">
+                            <h2 className="section-title">
+                                Trusted by Teams Who Believe in What We Build
+                            </h2>
+                            <div className="testimonials-grid">
+                                <div className="testimonial-card">
+                                    <p className="testimonial-text">
+                                        So haven't been a really convenient hour for it last week, 
+                                        with a question mark for this month we probably won't have 
+                                        some of the most recent update "some project".
+                                    </p>
+                                    <div className="testimonial-author">RoseMorris_bt</div>
+                                </div>
+                                <div className="testimonial-card">
+                                    <p className="testimonial-text">
+                                        I will message as I rather do a face-to-face creative 
+                                        conflict. According and more of it checked again. we 
+                                        started last November and therefore I have to re add 
+                                        it ourselves last December.
+                                    </p>
+                                    <div className="testimonial-author">SioYukon</div>
+                                </div>
+                                <div className="testimonial-card">
+                                    <p className="testimonial-text">
+                                        Thanks for the notes. They still had the 
+                                        representation and let's be good as of yesterday in a 
+                                        straight year because we checked the last available to 
+                                        this later a month last.
+                                    </p>
+                                    <div className="testimonial-author">ZenpiClub</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* FAQ Section */}
+                    <section className="faq">
+                        <div className="container">
+                            <h2 className="section-title">
+                                Answering Every Question with Clarity,<br />
+                                Transparency, and Lasting Trust
+                            </h2>
+                            <div className="faq-list">
+                                <div className="faq-item">
+                                    <div className="faq-question">
+                                        1. Do you collaborate with startups, enterprises, and nonprofits across various industries?
+                                        <span className="faq-plus">+</span>
+                                    </div>
+                                </div>
+                                <div className="faq-item">
+                                    <div className="faq-question">
+                                        2. How long does a typical project take to complete?
+                                        <span className="faq-plus">+</span>
+                                    </div>
+                                </div>
+                                <div className="faq-item">
+                                    <div className="faq-question">
+                                        3. Do you offer post-launch support and maintenance?
+                                        <span className="faq-plus">+</span>
+                                    </div>
+                                </div>
+                                <div className="faq-item">
+                                    <div className="faq-question">
+                                        4. What technologies do you specialize in?
+                                        <span className="faq-plus">+</span>
+                                    </div>
+                                </div>
+                                <div className="faq-item">
+                                    <div className="faq-question">
+                                        5. Can you help us scale our digital infrastructure?
+                                        <span className="faq-plus">+</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Contact Form Section */}
+                    <section className="contact-form-section" id="contact">
+                        <div className="container">
+                            <div className="contact-content">
+                                <div className="contact-left">
+                                    <h2>Answering Every Question with Clarity, Transparency, and Lasting Trust</h2>
+                                </div>
+                                <div className="contact-form">
+                                    <h3 className="form-title">I am interested in</h3>
+                                    <div className="interest-tags">
+                                        <button 
+                                            className={`interest-tag ${activeInterest === 'Web Design' ? 'active' : ''}`}
+                                            onClick={() => setActiveInterest('Web Design')}
+                                        >
+                                            Web Design
+                                        </button>
+                                        <button 
+                                            className={`interest-tag ${activeInterest === 'UX/UI Design' ? 'active' : ''}`}
+                                            onClick={() => setActiveInterest('UX/UI Design')}
+                                        >
+                                            UX/UI Design
+                                        </button>
+                                        <button 
+                                            className={`interest-tag ${activeInterest === 'AI Solutions' ? 'active' : ''}`}
+                                            onClick={() => setActiveInterest('AI Solutions')}
+                                        >
+                                            AI Solutions
+                                        </button>
+                                        <button 
+                                            className={`interest-tag ${activeInterest === 'Mobile Design' ? 'active' : ''}`}
+                                            onClick={() => setActiveInterest('Mobile Design')}
+                                        >
+                                            Mobile Design
+                                        </button>
+                                        <button 
+                                            className={`interest-tag ${activeInterest === 'Seo' ? 'active' : ''}`}
+                                            onClick={() => setActiveInterest('Seo')}
+                                        >
+                                            Seo
+                                        </button>
+                                    </div>
+                                    <form>
+                                        <div className="form-group">
+                                            <label>Full Name</label>
+                                            <input type="text" placeholder="Enter your name" />
+                                        </div>
+                                        <div className="form-group">
+                                            <label>Email</label>
+                                            <input type="email" placeholder="Enter your email" />
+                                        </div>
+                                        <div className="form-group">
+                                            <label>Phone No</label>
+                                            <input type="tel" placeholder="Enter your phone number" />
+                                        </div>
+                                        <div className="form-group">
+                                            <label>Project Details</label>
+                                            <textarea placeholder="Tell us about your project"></textarea>
+                                        </div>
+                                        <button type="submit" className="submit-btn">Submit</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Footer */}
+                    <footer className="footer">
+                        <div className="container">
+                            <div className="footer-content">
+                                <div className="footer-brand">
+                                    <h3>Let's Build the Future Together</h3>
+                                    <p>
+                                        Ready to transform your digital presence? Let's create 
+                                        something extraordinary together.
+                                    </p>
+                                    <button className="footer-btn">Get Started</button>
+                                </div>
+                                <div className="footer-section">
+                                    <h4>Quick Links</h4>
+                                    <ul className="footer-links">
+                                        <li><a href="#home">Home</a></li>
+                                        <li><a href="#about">About</a></li>
+                                        <li><a href="#services">Services</a></li>
+                                        <li><a href="#contact">Contact</a></li>
+                                    </ul>
+                                </div>
+                                <div className="footer-section">
+                                    <h4>Company</h4>
+                                    <ul className="footer-links">
+                                        <li><a href="#">Portfolio</a></li>
+                                        <li><a href="#">Careers</a></li>
+                                        <li><a href="#">Blog</a></li>
+                                        <li><a href="#">Team</a></li>
+                                    </ul>
+                                </div>
+                                <div className="footer-section">
+                                    <h4>Contact</h4>
+                                    <ul className="footer-links">
+                                        <li><a href="tel:+923001234567">+92 300 1234567</a></li>
+                                        <li><a href="mailto:info@saylanitech.com">info@saylanitech.com</a></li>
+                                        <li>A-25, Block 3, Gulshan-e-Iqbal,<br />Karachi, Pakistan</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div className="footer-bottom">
+                                © 2026 Saylani Tech. All rights reserved.
+                            </div>
+                        </div>
+                    </footer>
+                </div>
+            );
+        }
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
